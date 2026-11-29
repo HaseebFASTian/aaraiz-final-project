@@ -1,1 +1,246 @@
-{"final":false,"files":[],"figures":[]}
+{
+  "final": true,
+  "files": [
+    {
+      "name": "Project report",
+      "detail": "PDF \u00b7 English research report",
+      "path": "downloads/report.pdf"
+    },
+    {
+      "name": "Editable report",
+      "detail": "Word document",
+      "path": "downloads/report.docx"
+    },
+    {
+      "name": "Eight-minute presentation",
+      "detail": "PowerPoint \u00b7 timed speaker notes and Q&A backup",
+      "path": "downloads/presentation.pptx"
+    },
+    {
+      "name": "Presentation slides",
+      "detail": "PDF \u00b7 slide handout",
+      "path": "downloads/presentation.pdf"
+    },
+    {
+      "name": "Reproducible source code",
+      "detail": "Python \u00b7 training, evaluation, charts and verification",
+      "path": "downloads/code.zip"
+    },
+    {
+      "name": "Experiment evidence",
+      "detail": "Checkpoints, metrics, masks and per-image predictions",
+      "path": "downloads/results.zip"
+    },
+    {
+      "name": "Complete offline project",
+      "detail": "ZIP \u00b7 report, slides, code, dataset, results and dashboard",
+      "path": "https://github.com/HaseebFASTian/aaraiz-final-project/releases/download/v1.0/ECE466-Final-Project.zip"
+    }
+  ],
+  "figures": [
+    {
+      "title": "A paired prediction",
+      "path": "evidence/prediction_example.png"
+    },
+    {
+      "title": "Which classes were confused?",
+      "path": "evidence/confusion_matrices.png"
+    },
+    {
+      "title": "Training and validation diagnostics",
+      "path": "evidence/training_diagnostics.png"
+    }
+  ],
+  "classRecall": {
+    "0": {
+      "MLP": [
+        874,
+        961,
+        758,
+        896,
+        870,
+        958,
+        572,
+        933,
+        970,
+        963
+      ],
+      "Clean CNN": [
+        910,
+        986,
+        897,
+        926,
+        872,
+        978,
+        660,
+        965,
+        977,
+        965
+      ],
+      "Masked CNN": [
+        905,
+        984,
+        827,
+        912,
+        857,
+        963,
+        755,
+        987,
+        975,
+        955
+      ]
+    },
+    "10": {
+      "MLP": [
+        853,
+        927,
+        745,
+        856,
+        716,
+        921,
+        505,
+        812,
+        927,
+        829
+      ],
+      "Clean CNN": [
+        880,
+        974,
+        836,
+        813,
+        628,
+        982,
+        502,
+        749,
+        955,
+        788
+      ],
+      "Masked CNN": [
+        889,
+        980,
+        796,
+        911,
+        844,
+        952,
+        715,
+        983,
+        973,
+        948
+      ]
+    },
+    "20": {
+      "MLP": [
+        848,
+        834,
+        688,
+        719,
+        573,
+        936,
+        396,
+        550,
+        822,
+        533
+      ],
+      "Clean CNN": [
+        880,
+        917,
+        736,
+        631,
+        304,
+        988,
+        353,
+        433,
+        915,
+        526
+      ],
+      "Masked CNN": [
+        885,
+        980,
+        774,
+        903,
+        842,
+        948,
+        683,
+        971,
+        972,
+        949
+      ]
+    },
+    "30": {
+      "MLP": [
+        830,
+        706,
+        674,
+        569,
+        529,
+        927,
+        353,
+        461,
+        743,
+        418
+      ],
+      "Clean CNN": [
+        886,
+        817,
+        645,
+        352,
+        200,
+        991,
+        254,
+        265,
+        837,
+        358
+      ],
+      "Masked CNN": [
+        851,
+        964,
+        773,
+        896,
+        826,
+        927,
+        686,
+        966,
+        967,
+        944
+      ]
+    },
+    "40": {
+      "MLP": [
+        811,
+        538,
+        582,
+        515,
+        375,
+        919,
+        323,
+        391,
+        662,
+        289
+      ],
+      "Clean CNN": [
+        822,
+        699,
+        499,
+        145,
+        91,
+        986,
+        129,
+        236,
+        800,
+        242
+      ],
+      "Masked CNN": [
+        831,
+        971,
+        750,
+        893,
+        782,
+        895,
+        665,
+        967,
+        954,
+        918
+      ]
+    }
+  }
+}

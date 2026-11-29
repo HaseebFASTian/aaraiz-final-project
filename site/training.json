@@ -1,11 +1,11 @@
 {
-  "status": "training",
-  "model": "Clean CNN",
-  "epoch": 9,
+  "status": "complete",
+  "model": "All models",
+  "epoch": 10,
   "epochs": 10,
-  "completed_epochs": 18,
-  "updated_at": "2026-11-29T10:11:00.621686+00:00",
-  "message": "Epoch 9 of 10. Processed 40,064 of 50,000 training images.",
+  "completed_epochs": 30,
+  "updated_at": "2026-11-29T10:18:04.054949+00:00",
+  "message": "30 epochs and all 15 test evaluations completed. Predictions, masks and counts verified.",
   "history": [
     {
       "model": "MLP",
@@ -150,7 +150,209 @@
       "val_loss": 0.23165711727142335,
       "val_accuracy": 0.9187,
       "seconds": 27.4
+    },
+    {
+      "model": "Clean CNN",
+      "epoch": 9,
+      "train_loss": 0.1642402633023262,
+      "val_loss": 0.23932275130748748,
+      "val_accuracy": 0.9148,
+      "seconds": 58.19
+    },
+    {
+      "model": "Clean CNN",
+      "epoch": 10,
+      "train_loss": 0.15078473133087159,
+      "val_loss": 0.24954348645210267,
+      "val_accuracy": 0.9159,
+      "seconds": 42.18
+    },
+    {
+      "model": "Masked CNN",
+      "epoch": 1,
+      "train_loss": 0.6501156650924682,
+      "val_loss": 0.3906430274486542,
+      "val_accuracy": 0.8548,
+      "seconds": 36.82
+    },
+    {
+      "model": "Masked CNN",
+      "epoch": 2,
+      "train_loss": 0.4132267144203186,
+      "val_loss": 0.34108562817573546,
+      "val_accuracy": 0.8727,
+      "seconds": 55.14
+    },
+    {
+      "model": "Masked CNN",
+      "epoch": 3,
+      "train_loss": 0.3495757009029388,
+      "val_loss": 0.30002172393798826,
+      "val_accuracy": 0.8909,
+      "seconds": 39.67
+    },
+    {
+      "model": "Masked CNN",
+      "epoch": 4,
+      "train_loss": 0.3156970302391052,
+      "val_loss": 0.2602235301494598,
+      "val_accuracy": 0.9052,
+      "seconds": 21.68
+    },
+    {
+      "model": "Masked CNN",
+      "epoch": 5,
+      "train_loss": 0.290753502073288,
+      "val_loss": 0.2626828772068024,
+      "val_accuracy": 0.9023,
+      "seconds": 21.33
+    },
+    {
+      "model": "Masked CNN",
+      "epoch": 6,
+      "train_loss": 0.2742167879295349,
+      "val_loss": 0.24033745579719543,
+      "val_accuracy": 0.9112,
+      "seconds": 27.53
+    },
+    {
+      "model": "Masked CNN",
+      "epoch": 7,
+      "train_loss": 0.2565850073051453,
+      "val_loss": 0.24109181213378905,
+      "val_accuracy": 0.9098,
+      "seconds": 26.93
+    },
+    {
+      "model": "Masked CNN",
+      "epoch": 8,
+      "train_loss": 0.24514164942741393,
+      "val_loss": 0.23240183475017548,
+      "val_accuracy": 0.9143,
+      "seconds": 26.68
+    },
+    {
+      "model": "Masked CNN",
+      "epoch": 9,
+      "train_loss": 0.23383215406417845,
+      "val_loss": 0.2272523562014103,
+      "val_accuracy": 0.9175,
+      "seconds": 26.42
+    },
+    {
+      "model": "Masked CNN",
+      "epoch": 10,
+      "train_loss": 0.22106055107116698,
+      "val_loss": 0.2261212723493576,
+      "val_accuracy": 0.9174,
+      "seconds": 27.92
     }
   ],
-  "test_results": []
+  "test_results": [
+    {
+      "model": "MLP",
+      "coverage": 0,
+      "accuracy": 0.8755,
+      "correct": 8755,
+      "total": 10000
+    },
+    {
+      "model": "MLP",
+      "coverage": 10,
+      "accuracy": 0.8091,
+      "correct": 8091,
+      "total": 10000
+    },
+    {
+      "model": "MLP",
+      "coverage": 20,
+      "accuracy": 0.6899,
+      "correct": 6899,
+      "total": 10000
+    },
+    {
+      "model": "MLP",
+      "coverage": 30,
+      "accuracy": 0.621,
+      "correct": 6210,
+      "total": 10000
+    },
+    {
+      "model": "MLP",
+      "coverage": 40,
+      "accuracy": 0.5405,
+      "correct": 5405,
+      "total": 10000
+    },
+    {
+      "model": "Clean CNN",
+      "coverage": 0,
+      "accuracy": 0.9136,
+      "correct": 9136,
+      "total": 10000
+    },
+    {
+      "model": "Clean CNN",
+      "coverage": 10,
+      "accuracy": 0.8107,
+      "correct": 8107,
+      "total": 10000
+    },
+    {
+      "model": "Clean CNN",
+      "coverage": 20,
+      "accuracy": 0.6683,
+      "correct": 6683,
+      "total": 10000
+    },
+    {
+      "model": "Clean CNN",
+      "coverage": 30,
+      "accuracy": 0.5605,
+      "correct": 5605,
+      "total": 10000
+    },
+    {
+      "model": "Clean CNN",
+      "coverage": 40,
+      "accuracy": 0.4649,
+      "correct": 4649,
+      "total": 10000
+    },
+    {
+      "model": "Masked CNN",
+      "coverage": 0,
+      "accuracy": 0.912,
+      "correct": 9120,
+      "total": 10000
+    },
+    {
+      "model": "Masked CNN",
+      "coverage": 10,
+      "accuracy": 0.8991,
+      "correct": 8991,
+      "total": 10000
+    },
+    {
+      "model": "Masked CNN",
+      "coverage": 20,
+      "accuracy": 0.8907,
+      "correct": 8907,
+      "total": 10000
+    },
+    {
+      "model": "Masked CNN",
+      "coverage": 30,
+      "accuracy": 0.88,
+      "correct": 8800,
+      "total": 10000
+    },
+    {
+      "model": "Masked CNN",
+      "coverage": 40,
+      "accuracy": 0.8626,
+      "correct": 8626,
+      "total": 10000
+    }
+  ]
 }

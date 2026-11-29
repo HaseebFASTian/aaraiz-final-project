@@ -58,7 +58,7 @@ function render(){
   el("feed").textContent=label;el("feed").className="feed "+(final||t.status==="complete"?"current":stale?"":"busy");
   el("epochNumber").textContent=(t.completed_epochs??0)+" / 30";
   el("updated").textContent="Run snapshot · "+new Date(t.updated_at).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});
-  el("runMessage").textContent=t.message || label;
+  el("runMessage").textContent=(models.includes(t.model)?t.model+" · ":"")+(t.message || label);
   el("runList").innerHTML=models.map(m=>{const n=h.filter(r=>r.model===m).length;return "<div class='run'><div class='row'><b>"+m+"</b><span>"+n+" / 10 epochs</span></div><div class='bar'><i style='width:"+n*10+"%'></i></div></div>"}).join("");
   const steps=[["Dataset integrity","Verified"],["Model training",h.length===30?"Complete":t.status==="error"?"Interrupted":h.length||t.status==="training"?"In progress":"Preparing"],["Held-out evaluations",rows.length===15?"15 / 15 complete":rows.length+" / 15"],["Report and presentation",final?"Available":delivered?"In review":"In preparation"]];
   el("milestones").innerHTML=steps.map(([name,status])=>"<li>"+name+"<span class='pill "+(/Verified|Complete|complete|Available/.test(status)?"done":"working")+"'>"+status+"</span></li>").join("");
@@ -71,6 +71,22 @@ function render(){
   el("insights").innerHTML=rows.length===15?"<article class='card'><h2>What changed?</h2><p>At 40% coverage the masked CNN scored <b>"+pct(at(models[2],40).accuracy)+"</b> and the clean CNN scored <b>"+pct(at(models[1],40).accuracy)+"</b>, a difference of <b>"+signed(100*(at(models[2],40).accuracy-at(models[1],40).accuracy))+"</b>. On clean images the difference was <b>"+signed(100*(at(models[2],0).accuracy-at(models[1],0).accuracy))+"</b>.</p><small>One matched training seed and one mask per test image at each covered level.</small></article>":"";
   el("figures").innerHTML=(release.figures||[]).map(f=>"<article class='card evidence'><h2>"+escapeText(f.title)+"</h2><a href='"+encodeURI(f.path)+"'><img loading='lazy' alt='"+escapeText(f.title)+"' src='"+encodeURI(f.path)+"'></a></article>").join("");
   el("downloads").innerHTML=delivered?release.files.map(f=>"<div class='file'><div><b>"+escapeText(f.name)+"</b><small>"+escapeText(f.detail)+"</small></div><a download href='"+encodeURI(f.path)+"'>Download ↓</a></div>").join(""):empty("The final downloads will appear here as they are reviewed. Training history is available in the Training tab.");
+  renderClasses();
+}
+const classNames=["T-shirt/top","Trouser","Pullover","Dress","Coat","Sandal","Shirt","Sneaker","Bag","Ankle boot"];
+let classCoverage=40;
+function renderClasses(){
+  if(!release.classRecall)return;
+  let area=el("classPanel");
+  if(!area){
+    area=document.createElement("article");area.id="classPanel";area.className="card";
+    area.innerHTML="<div class='cardhead'><h2>Which items stayed recognizable?</h2><label>Coverage <select id='recallCoverage'>"+levels.map(l=>"<option value='"+l+"'>"+l+"%</option>").join("")+"</select></label></div><p>Correct predictions within each class, out of 1,000 test images.</p><div class='scroll' id='recallTable'></div>";
+    el("figures").before(area);el("recallCoverage").value=classCoverage;
+    el("recallCoverage").addEventListener("change",e=>{classCoverage=Number(e.target.value);renderClasses()});
+  }
+  const entries=release.classRecall[String(classCoverage)];
+  if(!entries)return;
+  el("recallTable").innerHTML=table(["Class",...models],classNames.map((label,index)=>[label,...models.map(model=>entries[model][index].toLocaleString())]));
 }
 let fetching=false;
 async function load(){
