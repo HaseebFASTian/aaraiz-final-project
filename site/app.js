@@ -77,11 +77,13 @@ async function load(){
   if(fetching)return;fetching=true;
   try{
     const opts={cache:"no-store",signal:AbortSignal.timeout(10000)};
-    const fetched=await Promise.allSettled(["training.json","release.json"].map(async p=>{const r=await fetch(p,{...opts});if(!r.ok)throw Error();return r.json()}));
-    if(fetched[0].status==="fulfilled")training=fetched[0].value;
+    const sources=["training.json","release.json"];
+    if(location.hostname.endsWith(".pages.dev")&&!release.final)sources.push("https://raw.githubusercontent.com/HaseebFASTian/aaraiz-final-project/experiment-progress/site/training.json?t="+Math.floor(Date.now()/15000));
+    const fetched=await Promise.allSettled(sources.map(async p=>{const r=await fetch(p,{...opts});if(!r.ok)throw Error();return r.json()}));
+    for(const item of [fetched[0],fetched[2]])if(item?.status==="fulfilled"&&(!training||Date.parse(item.value.updated_at)>=Date.parse(training.updated_at)))training=item.value;
     if(fetched[1].status==="fulfilled")release=fetched[1].value;
     render();
-    if(fetched[0].status==="rejected"){el("feed").textContent=training?"Offline · saved snapshot":"Feed unavailable";el("feed").className="feed"}
+    if(fetched[0].status==="rejected"&&fetched[2]?.status!=="fulfilled"){el("feed").textContent=training?"Offline · saved snapshot":"Feed unavailable";el("feed").className="feed"}
   }finally{fetching=false}
 }
 load();setInterval(load,15000);window.addEventListener("focus",load);
