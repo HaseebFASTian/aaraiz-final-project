@@ -1,0 +1,42 @@
+{
+  "test_index": 0,
+  "true": 9,
+  "true_class": "Ankle boot",
+  "coverage": 40,
+  "top": 6,
+  "left": 9,
+  "height": 21,
+  "width": 15,
+  "actual_fraction": 0.4017857142857143,
+  "fill": 0,
+  "class_names": [
+    "T-shirt/top",
+    "Trouser",
+    "Pullover",
+    "Dress",
+    "Coat",
+    "Sandal",
+    "Shirt",
+    "Sneaker",
+    "Bag",
+    "Ankle boot"
+  ],
+  "predictions": {
+    "MLP": {
+      "clean": 9,
+      "covered": 5
+    },
+    "Clean CNN": {
+      "clean": 9,
+      "covered": 5
+    },
+    "Masked CNN": {
+      "clean": 9,
+      "covered": 9
+    }
+  },
+  "matching_cases": 3983,
+  "selection": "First official zero-based test index where both CNNs are correct clean, the clean CNN is wrong under 40% masking, and the masked CNN remains correct. Falls back to index 0 if none qualify.",
+  "original_file": "example_original.png",
+  "covered_file": "example_covered.png"
+}

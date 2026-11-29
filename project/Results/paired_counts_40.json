@@ -1,0 +1,6 @@
+{
+  "both_correct": 4359,
+  "only_clean_cnn_correct": 290,
+  "only_masked_cnn_correct": 4267,
+  "both_incorrect": 1084
+}

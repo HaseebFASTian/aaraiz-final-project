@@ -1,0 +1,97 @@
+{
+  "status": "passed",
+  "predictions_replayed": 150000,
+  "disagreements": 0,
+  "conditions": [
+    {
+      "model": "MLP",
+      "coverage": 0,
+      "predictions_matched": 10000,
+      "correct": 8755
+    },
+    {
+      "model": "Clean CNN",
+      "coverage": 0,
+      "predictions_matched": 10000,
+      "correct": 9136
+    },
+    {
+      "model": "Masked CNN",
+      "coverage": 0,
+      "predictions_matched": 10000,
+      "correct": 9120
+    },
+    {
+      "model": "MLP",
+      "coverage": 10,
+      "predictions_matched": 10000,
+      "correct": 8091
+    },
+    {
+      "model": "Clean CNN",
+      "coverage": 10,
+      "predictions_matched": 10000,
+      "correct": 8107
+    },
+    {
+      "model": "Masked CNN",
+      "coverage": 10,
+      "predictions_matched": 10000,
+      "correct": 8991
+    },
+    {
+      "model": "MLP",
+      "coverage": 20,
+      "predictions_matched": 10000,
+      "correct": 6899
+    },
+    {
+      "model": "Clean CNN",
+      "coverage": 20,
+      "predictions_matched": 10000,
+      "correct": 6683
+    },
+    {
+      "model": "Masked CNN",
+      "coverage": 20,
+      "predictions_matched": 10000,
+      "correct": 8907
+    },
+    {
+      "model": "MLP",
+      "coverage": 30,
+      "predictions_matched": 10000,
+      "correct": 6210
+    },
+    {
+      "model": "Clean CNN",
+      "coverage": 30,
+      "predictions_matched": 10000,
+      "correct": 5605
+    },
+    {
+      "model": "Masked CNN",
+      "coverage": 30,
+      "predictions_matched": 10000,
+      "correct": 8800
+    },
+    {
+      "model": "MLP",
+      "coverage": 40,
+      "predictions_matched": 10000,
+      "correct": 5405
+    },
+    {
+      "model": "Clean CNN",
+      "coverage": 40,
+      "predictions_matched": 10000,
+      "correct": 4649
+    },
+    {
+      "model": "Masked CNN",
+      "coverage": 40,
+      "predictions_matched": 10000,
+      "correct": 8626
+    }
+  ]
+}

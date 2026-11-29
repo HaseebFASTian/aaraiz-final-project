@@ -1,0 +1,20 @@
+{
+  "MLP": {
+    "epoch": 8,
+    "val_accuracy": 0.8845,
+    "val_loss": 0.3154512518405914,
+    "file": "mlp_best.pt"
+  },
+  "Clean CNN": {
+    "epoch": 8,
+    "val_accuracy": 0.9187,
+    "val_loss": 0.23165711727142335,
+    "file": "clean_cnn_best.pt"
+  },
+  "Masked CNN": {
+    "epoch": 9,
+    "val_accuracy": 0.9175,
+    "val_loss": 0.2272523562014103,
+    "file": "masked_cnn_best.pt"
+  }
+}

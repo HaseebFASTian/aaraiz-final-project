@@ -1,0 +1,105 @@
+{
+  "seeds": {
+    "split": 4661,
+    "initialization": 4662,
+    "order": 4663,
+    "train_masks": 4664,
+    "test_masks": 4665
+  },
+  "models": [
+    "MLP",
+    "Clean CNN",
+    "Masked CNN"
+  ],
+  "classes": [
+    "T-shirt/top",
+    "Trouser",
+    "Pullover",
+    "Dress",
+    "Coat",
+    "Sandal",
+    "Shirt",
+    "Sneaker",
+    "Bag",
+    "Ankle boot"
+  ],
+  "epochs": 10,
+  "batch_size": 64,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "epsilon": 1e-08,
+  "weight_decay": 0,
+  "objective": "CrossEntropyLoss",
+  "scaling": "uint8 divided by 255",
+  "initialization": "PyTorch defaults with matching manual seed",
+  "split_counts": [
+    50000,
+    10000,
+    10000
+  ],
+  "selection": "Highest clean validation accuracy; earliest epoch on ties.",
+  "coverage": [
+    0,
+    10,
+    20,
+    30,
+    40
+  ],
+  "dimensions": [
+    [
+      0,
+      0
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      10,
+      16
+    ],
+    [
+      13,
+      18
+    ],
+    [
+      15,
+      21
+    ]
+  ],
+  "fill_original_units": 0,
+  "mask_probability": 0.5,
+  "sampling": "Independent Bernoulli(0.5) per training image per epoch; if masked, choose one of four nonzero test sizes uniformly, transpose with probability 0.5, choose a uniform in-frame top-left.",
+  "test_masks": "One independent placement per image and severity. Same saved rectangle is used by every model.",
+  "architectures": {
+    "MLP": "Flatten, Linear(784,128), ReLU, Linear(128,10)",
+    "CNN": "Conv2d(1,16,3,padding=1), ReLU, MaxPool2d(2), Conv2d(16,32,3,padding=1), ReLU, MaxPool2d(2), Flatten, Linear(1568,128), ReLU, Linear(128,10)"
+  },
+  "trainable_parameters": {
+    "MLP": 101770,
+    "Clean CNN": 206922,
+    "Masked CNN": 206922
+  },
+  "initial_weight_sha256": {
+    "MLP": "31442c7e6c15084b577c82a2401ed8cc42b6bad61794ef573a80a886b95c8019",
+    "Clean CNN": "8460add9359bf8f90685586950c3c405ed81340cd5041c60a9a684784294b689",
+    "Masked CNN": "8460add9359bf8f90685586950c3c405ed81340cd5041c60a9a684784294b689"
+  },
+  "cpu_threads": 4,
+  "device": "cpu",
+  "torch": "2.14.0+cpu",
+  "numpy": "2.5.2",
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "dataset_md5": {
+    "train-images-idx3-ubyte.gz": "8d4fb7e6c68d591d4c3dfef9ec88bf0d",
+    "train-labels-idx1-ubyte.gz": "25c81989df183df01b3e8a0aad5dffbe",
+    "t10k-images-idx3-ubyte.gz": "bef4ecab320f06d8554ea6380940ec79",
+    "t10k-labels-idx1-ubyte.gz": "bb300cfdad3c16e7a12a480ee83cd310"
+  },
+  "one_seed_pair": true
+}

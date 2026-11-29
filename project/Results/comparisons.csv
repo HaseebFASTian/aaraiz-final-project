@@ -1,0 +1,6 @@
+coverage,masked_minus_clean_cnn_pp,mlp_drop_from_clean_pp,clean_cnn_drop_from_clean_pp,masked_cnn_drop_from_clean_pp
+0,-0.16,0.0,0.0,0.0
+10,8.84,6.64,10.29,1.29
+20,22.24,18.56,24.53,2.13
+30,31.95,25.45,35.31,3.2
+40,39.77,33.5,44.87,4.94
